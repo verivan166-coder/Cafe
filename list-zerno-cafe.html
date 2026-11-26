@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лист & Зерно — кафе</title>
+  <meta name="description" content="Лист & Зерно — уютное вымышленное кафе с кофе, завтраками и десертами.">
+  <style>
+    :root{
+      --cream:#f7f1e7; --paper:#fffaf2; --ink:#27332c; --green:#29463a;
+      --sage:#a9b8a5; --accent:#c9784b; --line:#dfd5c7;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,92%);margin:auto}
+    nav{position:sticky;top:0;z-index:10;background:rgba(247,241,231,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-family:Georgia,serif;font-size:23px;font-weight:700;letter-spacing:-.5px}
+    .links{display:flex;gap:28px;font-size:14px}
+    .links a:hover{color:var(--accent)}
+    .btn{display:inline-block;background:var(--green);color:white;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;border:0;cursor:pointer}
+    .btn:hover{transform:translateY(-1px);background:#1d382d}
+    .hero{padding:90px 0 70px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+    .eyebrow{text-transform:uppercase;letter-spacing:2.5px;font-size:12px;color:#66746a;font-weight:800}
+    h1{font:700 clamp(52px,8vw,92px)/.93 Georgia,serif;letter-spacing:-5px;margin:18px 0 25px}
+    .lead{font-size:18px;line-height:1.7;color:#59635c;max-width:560px}
+    .hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+    .ghost{border:1px solid #bdb4a7;background:transparent;color:var(--ink)}
+    .hero-card{height:500px;border-radius:34px;background:
+      radial-gradient(circle at 75% 22%,#e7c7a2 0 8%,transparent 9%),
+      linear-gradient(145deg,#8c9d88,#415b4d 55%,#263d33);position:relative;overflow:hidden;box-shadow:0 25px 60px #39473d25}
+    .hero-card:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#eadcc9;left:45px;top:75px;box-shadow:140px 150px 0 20px #334c40}
+    .cup{position:absolute;width:190px;height:120px;border-radius:18px 18px 70px 70px;background:#f8f2e8;left:90px;top:160px;transform:rotate(-8deg);box-shadow:0 12px 0 #d9cdbd}
+    .cup:after{content:"";position:absolute;width:45px;height:55px;border:10px solid #f8f2e8;border-left:0;border-radius:0 40px 40px 0;right:-48px;top:22px}
+    .steam{position:absolute;left:145px;top:115px;color:#f7f1e7;font:40px Georgia,serif;opacity:.7}
+    section{padding:85px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:35px}
+    h2{font:700 48px/1 Georgia,serif;letter-spacing:-2px;margin:0}
+    .muted{color:#69736c;line-height:1.6}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .item{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px}
+    .item-top{display:flex;justify-content:space-between;gap:15px}
+    .item h3{margin:0;font:700 23px Georgia,serif}
+    .price{font-weight:800;color:var(--accent);white-space:nowrap}
+    .item p{color:#70766f;line-height:1.55;margin-bottom:0}
+    .tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:1px;background:#e5ebe0;padding:7px 9px;border-radius:999px;margin-top:20px}
+    .about{background:var(--green);color:#f7f1e7}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+    .about .muted{color:#c6d0c8}
+    .quote{font:italic 30px/1.35 Georgia,serif;margin:25px 0}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}
+    .fact{border-top:1px solid #6c8175;padding-top:15px}
+    .fact strong{display:block;font:700 29px Georgia,serif}
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .review{background:var(--paper);border-radius:22px;padding:25px;border:1px solid var(--line)}
+    .stars{letter-spacing:3px;color:var(--accent)}
+    .review p{line-height:1.65}
+    .review small{color:#737b75}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .contact-card{background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:30px}
+    footer{padding:30px 0;border-top:1px solid var(--line);font-size:13px;color:#70776f}
+    @media(max-width:800px){
+      .links{display:none}.hero{padding-top:55px}.hero-grid,.about-grid,.contact{grid-template-columns:1fr}
+      .hero-card{height:370px}.menu-grid,.reviews{grid-template-columns:1fr}
+      .facts{grid-template-columns:1fr 1fr 1fr}.section-head{display:block}
+      h2{font-size:39px;margin-bottom:12px}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav">
+      <a class="logo" href="#">Лист & Зерно</a>
+      <div class="links">
+        <a href="#menu">Меню</a><a href="#about">О нас</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+      </div>
+      <a class="btn" href="#contacts">Контакты</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Кофе · Завтраки · Десерты</div>
+          <h1>Место,<br>куда хочется<br>вернуться.</h1>
+          <p class="lead">«Лист & Зерно» — маленькое кафе с большим вниманием к деталям. Свежая выпечка по утрам, кофе из любимых зёрен и спокойная музыка.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#menu">Смотреть меню</a>
+            <a class="btn ghost" href="#about">Наша история</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Иллюстрация чашки кофе">
+          <div class="steam">≈<br>≈</div><div class="cup"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Сегодня в меню</div><h2>Просто вкусно.</h2></div>
+          <p class="muted">Небольшое меню, которое меняется<br>вместе с сезонами.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="item"><div class="item-top"><h3>Флэт уайт</h3><span class="price">€3.50</span></div><p>Двойной эспрессо, бархатистое молоко и ореховые нотки.</p><span class="tag">кофе</span></article>
+          <article class="item"><div class="item-top"><h3>Матча-тоник</h3><span class="price">€4.20</span></div><p>Японская матча, тоник, лайм и много льда.</p><span class="tag">холодное</span></article>
+          <article class="item"><div class="item-top"><h3>Тост с авокадо</h3><span class="price">€7.90</span></div><p>Заквасочный хлеб, авокадо, яйцо, чили и лимон.</p><span class="tag">завтрак</span></article>
+          <article class="item"><div class="item-top"><h3>Булочка с корицей</h3><span class="price">€3.20</span></div><p>Тёплая, ароматная и приготовленная утром.</p><span class="tag">выпечка</span></article>
+          <article class="item"><div class="item-top"><h3>Лимонный тарт</h3><span class="price">€4.50</span></div><p>Хрустящая основа, крем из лимона и лёгкая меренга.</p><span class="tag">десерт</span></article>
+          <article class="item"><div class="item-top"><h3>Какао с солью</h3><span class="price">€4.00</span></div><p>Горячий шоколад, молоко и крошечная щепотка морской соли.</p><span class="tag">без кофеина</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div><div class="eyebrow">Наша история</div><h2>Кофе — это повод остановиться.</h2></div>
+        <div>
+          <p class="quote">«Мы придумали это место для тех дней, когда хочется никуда не спешить».</p>
+          <p class="muted">Мы открыли «Лист & Зерно» как маленькую точку для хорошего кофе и разговоров. Здесь всё просто: локальные продукты, свежая выпечка, внимательные бариста и столики, за которыми можно просидеть хоть целый день.</p>
+          <div class="facts"><div class="fact"><strong>08:00</strong><span>открываемся</span></div><div class="fact"><strong>12</strong><span>мест у окна</span></div><div class="fact"><strong>7</strong><span>дней в неделю</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Говорят гости</div><h2>Нам приятно.</h2></div></div>
+        <div class="reviews">
+          <article class="review"><div class="stars">★★★★★</div><p>«Идеальное место для медленного воскресного завтрака. А булочка с корицей — отдельная любовь.»</p><small>— Алина</small></article>
+          <article class="review"><div class="stars">★★★★★</div><p>«Очень спокойная атмосфера и кофе, который хочется пить не спеша. Теперь это моя точка в городе.»</p><small>— Максим</small></article>
+          <article class="review"><div class="stars">★★★★★</div><p>«Зашли случайно, остались на два часа. Музыка, свет, десерты — всё очень уютно.»</p><small>— Лера</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Заглядывайте</div><h2>Мы ждём вас.</h2></div></div>
+        <div class="contact">
+          <div class="contact-card">
+  <h3>Где мы</h3>
+  <p class="muted">
+    <strong>Адрес:</strong> ул. Солнечная, 17<br>
+    <strong>Дни работы:</strong> Пн–Вс<br>
+    <strong>Время работы:</strong> 08:00–21:00<br>
+    <strong>Телефон:</strong> +357 22 123456
+  </p>
+  
+</div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 «Лист & Зерно» · Вымышленное кафе</div></footer>
+</body>
+</html>
